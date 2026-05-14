@@ -1,0 +1,115 @@
+.card-scene {
+  width: 340px;
+  height: 260px;
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 1.5rem auto;
+  outline: none;
+}
+
+.card-scene:focus-visible .card {
+  box-shadow: 0 0 0 4px #ff9800, 0 8px 32px rgba(0,0,0,0.18);
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+  border-radius: 24px;
+}
+
+.card--flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+  border: 5px solid var(--accent, #90caf9);
+  background: white;
+}
+
+.card-front {
+  background: linear-gradient(145deg, #ffffff 55%, color-mix(in srgb, var(--accent) 25%, white));
+}
+
+.card-back {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 18%, white) 0%, #ffffff 60%);
+  transform: rotateY(180deg);
+}
+
+.card-symbol {
+  width: 120px;
+  height: 120px;
+}
+
+.card-symbol--small {
+  width: 54px;
+  height: 54px;
+  margin: 0.2rem 0;
+}
+
+.card-symbol img,
+.card-symbol--small img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-front .card-symbol img {
+  clip-path: inset(10% 10% 28% 10%);
+  transform: scale(1.55) translateY(-8%);
+  transform-origin: top center;
+}
+
+.card-front-label {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #999;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.card-name {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #222;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.card-reading {
+  font-size: 0.95rem;
+  color: #666;
+  margin: 0.2rem 0 0.4rem;
+  letter-spacing: 0.08em;
+}
+
+.card-description {
+  font-size: 0.9rem;
+  color: #444;
+  text-align: center;
+  line-height: 1.65;
+  margin-top: 0.4rem;
+  max-width: 270px;
+  background: rgba(255,255,255,0.75);
+  border-radius: 12px;
+  padding: 0.45rem 0.75rem;
+}
+
+@media (max-width: 400px) {
+  .card-scene { width: 300px; height: 240px; }
+  .card-symbol { width: 96px; height: 96px; }
+  .card-name { font-size: 1.75rem; }
+}

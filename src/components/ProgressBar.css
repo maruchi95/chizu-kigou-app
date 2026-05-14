@@ -1,0 +1,42 @@
+.progress-container {
+  width: 340px;
+  margin: 0 auto 0.5rem;
+}
+
+.progress-label {
+  text-align: right;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #666;
+  margin-bottom: 0.3rem;
+}
+
+.progress-current {
+  font-size: 1.5rem;
+  color: #e91e63;
+  font-weight: 900;
+}
+
+.progress-text {
+  font-size: 0.85rem;
+  color: #999;
+  margin-left: 0.2rem;
+}
+
+.progress-track {
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffecd2);
+  border-radius: 99px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 400px) {
+  .progress-container { width: 300px; }
+}
